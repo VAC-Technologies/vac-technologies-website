@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --surface-white: #ffffff;
+  --surface-slate: #f4f7fa;
+  --surface-navy: #051428;
+  --surface-navy-elevated: #0a2240;
+  --border-hairline: #dce4ee;
+  --border-input: #64748b;
+
+  --accent-aqua: #26e6d9;
+  --accent-aqua-hover: #17cfc3;
+  --accent-teal: #0c7a75;
+  --accent-cobalt: #1249a8;
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-on-dark-muted: #cbd5e1;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  accent-color: var(--accent-cobalt);
+}
+
+/* Global accessible focus ring */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+/* Dark-surface high-contrast focus ring */
+.dark-surface :where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--accent-aqua);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility (accessible to screen readers & skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scrollspy: native scroll-target-group + IntersectionObserver + aria-current styling */
+.primary-nav-links {
+  scroll-target-group: auto;
+}
+
+.primary-nav-links a[aria-current="true"],
+.primary-nav-links a.target-current {
+  color: var(--accent-cobalt);
+  font-weight: 600;
+}
+
+.primary-nav-links a[aria-current="true"]::after,
+.primary-nav-links a.target-current::after {
+  transform: scaleX(1);
+}
+
+/* Post-interaction form validation: never highlight errors before user blurs/submits */
+.vac-field-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.vac-field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.vac-field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: #0c7a75;
+}
+
+.vac-error-msg {
+  display: none;
+}
+
+.vac-field-control:is(:user-invalid, .user-invalid-fallback) + .vac-error-msg {
+  display: flex;
+}
+
+/* Fallback styling for native radio inputs if accent-color is unsupported */
+@supports not (accent-color: #1249a8) {
+  .vac-radio-input {
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid #64748b;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    display: inline-grid;
+    place-content: center;
+  }
+
+  .vac-radio-input:checked {
+    border-color: #1249a8;
+  }
+
+  .vac-radio-input:checked::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: #1249a8;
+  }
+}
