@@ -1,4 +1,5 @@
 import React from "react";
+import { Quote } from "lucide-react";
 import { ABOUT_PRINCIPLES, COMPANY_INFO } from "@/data/site-content";
 
 export function About() {
@@ -58,6 +59,20 @@ export function About() {
                 </dd>
               </div>
             </dl>
+
+            <figure className="mt-6 rounded-[12px] bg-[#051428] border border-[#0A2240] px-6 py-5 text-white">
+              <div className="flex items-start gap-3.5">
+                <Quote className="w-5 h-5 text-[#26E6D9] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <blockquote className="text-base sm:text-lg font-semibold tracking-[-0.015em] text-white">
+                    &ldquo;{COMPANY_INFO.motto}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#26E6D9]">
+                    Guiding Philosophy &bull; {COMPANY_INFO.name}
+                  </figcaption>
+                </div>
+              </div>
+            </figure>
           </div>
 
           {/* Right 3 principle blocks with 4px left cobalt accent borders */}

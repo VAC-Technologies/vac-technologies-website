@@ -2,6 +2,7 @@ export const COMPANY_INFO = {
   name: "VAC Technologies",
   shortName: "VAC",
   tagline: "Software Development and Product Innovation Company",
+  motto: "Knowing something is better than nothing.",
   location: "Karnataka, India",
   email: "vac.technologies.01@gmail.com",
   phone: "7353419383",
