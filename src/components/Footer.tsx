@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS } from "@/data/site-content";
 import { BrandLogo, GitHubIcon } from "./BrandLogo";
 
@@ -63,9 +63,21 @@ export function Footer() {
             &copy; {COMPANY_INFO.copyrightYear} {COMPANY_INFO.name}. All rights
             reserved.
           </p>
-          <p className="inline-flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#26E6D9]" aria-hidden="true" />
-            Engineered in {COMPANY_INFO.location}
+          <p className="inline-flex flex-wrap items-center gap-3">
+            <a
+              href={COMPANY_INFO.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#26E6D9] transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#26E6D9]" aria-hidden="true" />
+              {COMPANY_INFO.websiteLabel}
+            </a>
+            <span aria-hidden="true">&bull;</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#26E6D9]" aria-hidden="true" />
+              Engineered in {COMPANY_INFO.location}
+            </span>
           </p>
         </div>
       </div>

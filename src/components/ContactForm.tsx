@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ChevronRight,
+  Globe,
   Mail,
   MapPin,
   Phone,
@@ -339,6 +340,26 @@ export function ContactForm() {
                   >
                     {COMPANY_INFO.githubHandle}
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
+                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+                  <Globe className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
+                    Official Website
+                  </p>
+                  <a
+                    href={COMPANY_INFO.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 break-all"
+                  >
+                    {COMPANY_INFO.websiteLabel}
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </li>

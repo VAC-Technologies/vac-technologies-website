@@ -7,6 +7,8 @@ export const COMPANY_INFO = {
   email: "vac.technologies.01@gmail.com",
   phone: "7353419383",
   phoneHref: "tel:+917353419383",
+  websiteUrl: "https://vac-technologies-website-qwk4.vercel.app",
+  websiteLabel: "vac-technologies-website-qwk4.vercel.app",
   githubUrl: "https://github.com/VAC-Technologies",
   githubHandle: "github.com/VAC-Technologies",
   copyrightYear: 2026,

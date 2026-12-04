@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { COMPANY_INFO } from "@/data/site-content";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -17,9 +18,13 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(COMPANY_INFO.websiteUrl),
   title: "VAC Technologies — Software Development & Product Innovation",
   description:
     "Software development and product innovation company based in Karnataka, India. Cross-platform Flutter mobile apps, Python & AI engineering, and zero-to-one product architecture.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "VAC Technologies",
     "Software Development Karnataka India",
@@ -31,6 +36,8 @@ export const metadata: Metadata = {
     title: "VAC Technologies — Engineering Scalable Software & Intelligent Digital Products",
     description:
       "Agile Indian software engineering studio building cross-platform mobile apps, Python/AI systems, and original digital products.",
+    url: COMPANY_INFO.websiteUrl,
+    siteName: COMPANY_INFO.name,
     type: "website",
     locale: "en_IN",
   },
