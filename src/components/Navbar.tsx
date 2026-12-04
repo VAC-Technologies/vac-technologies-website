@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronRight, Mail, MapPin, Menu, X } from "lucide-react";
+import { ChevronRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS } from "@/data/site-content";
 import { BrandLogo, GitHubIcon } from "./BrandLogo";
 
@@ -84,6 +84,13 @@ export function Navbar() {
             <MapPin className="w-3.5 h-3.5 text-[#0C7A75]" aria-hidden="true" />
             {COMPANY_INFO.location}
           </span>
+          <a
+            href={COMPANY_INFO.phoneHref}
+            className="inline-flex items-center gap-1.5 hover:text-[#1249A8] transition-colors"
+          >
+            <Phone className="w-3.5 h-3.5 text-[#0C7A75]" aria-hidden="true" />
+            {COMPANY_INFO.phone}
+          </a>
           <a
             href={`mailto:${COMPANY_INFO.email}`}
             className="inline-flex items-center gap-1.5 hover:text-[#1249A8] transition-colors"
@@ -181,11 +188,21 @@ export function Navbar() {
               Let&apos;s build
               <ChevronRight className="w-4 h-4 text-[#26E6D9]" aria-hidden="true" />
             </a>
-            <div className="flex items-center justify-between px-2 pt-1 text-xs text-[#475569]">
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#0C7A75]" aria-hidden="true" />
-                {COMPANY_INFO.location}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs text-[#475569]">
+              <a
+                href={COMPANY_INFO.phoneHref}
+                className="inline-flex items-center gap-1 font-medium text-[#0F172A]"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#0C7A75]" aria-hidden="true" />
+                {COMPANY_INFO.phone}
+              </a>
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="inline-flex items-center gap-1 font-medium text-[#1249A8]"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#0C7A75]" aria-hidden="true" />
+                {COMPANY_INFO.email}
+              </a>
               <a
                 href={COMPANY_INFO.githubUrl}
                 target="_blank"

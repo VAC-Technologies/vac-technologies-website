@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Mail,
   MapPin,
+  Phone,
   RotateCcw,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandLogo";
@@ -298,9 +299,26 @@ export function ContactForm() {
                   </p>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 inline-block"
+                    className="text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 inline-block break-all"
                   >
                     {COMPANY_INFO.email}
+                  </a>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
+                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
+                    Phone / Call
+                  </p>
+                  <a
+                    href={COMPANY_INFO.phoneHref}
+                    className="text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 inline-block"
+                  >
+                    {COMPANY_INFO.phone}
                   </a>
                 </div>
               </li>

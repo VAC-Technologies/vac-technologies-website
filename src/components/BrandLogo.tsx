@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface BrandLogoProps {
   variant?: "light" | "dark";
@@ -9,45 +10,24 @@ export function BrandLogo({ variant = "light", decorative = false }: BrandLogoPr
   const isDark = variant === "dark";
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role={decorative ? undefined : "img"}
-        aria-label={decorative ? undefined : "VAC Technologies logo"}
-        aria-hidden={decorative ? "true" : undefined}
-        className="shrink-0"
-      >
-        <path
-          d="M18 2L32 10V26L18 34L4 26V10L18 2Z"
-          fill={isDark ? "#0A2240" : "#051428"}
-          stroke={isDark ? "#26E6D9" : "#1249A8"}
-          strokeWidth="1.5"
-        />
-        <path
-          d="M18 2L32 10L18 18L4 10L18 2Z"
-          fill={isDark ? "#1249A8" : "#0A2240"}
-          fillOpacity="0.45"
-        />
-        <path
-          d="M11.5 13L18 25.5L24.5 13"
-          stroke="#26E6D9"
-          strokeWidth="2.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="text-[17px] tracking-[-0.02em] leading-none">
-        <span className={`font-extrabold ${isDark ? "text-white" : "text-[#051428]"}`}>
-          VAC
-        </span>{" "}
-        <span className={`font-medium ${isDark ? "text-[#CBD5E1]" : "text-[#475569]"}`}>
-          Technologies
-        </span>
-      </span>
+    <span
+      className={
+        isDark
+          ? "inline-flex items-center rounded-lg bg-white px-3 py-1.5 shadow-xs select-none"
+          : "inline-flex items-center select-none"
+      }
+    >
+      <Image
+        src="/images/vac-logo.png"
+        alt={decorative ? "" : "VAC Technologies"}
+        width={907}
+        height={358}
+        className={
+          isDark
+            ? "h-8 w-auto object-contain"
+            : "h-9 sm:h-10 w-auto object-contain"
+        }
+      />
     </span>
   );
 }

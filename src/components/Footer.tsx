@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS } from "@/data/site-content";
 import { BrandLogo, GitHubIcon } from "./BrandLogo";
 
@@ -30,6 +30,14 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CBD5E1] hover:text-[#26E6D9] transition-colors py-1"
+            >
+              <Phone className="w-4 h-4 text-[#26E6D9]" aria-hidden="true" />
+              {COMPANY_INFO.phone}
+            </a>
+
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CBD5E1] hover:text-[#26E6D9] transition-colors py-1"
