@@ -25,6 +25,14 @@ interface InquiryData {
   projectType: string;
   budgetTimeline: string;
   details: string;
+  companyWebsite: string;
+}
+
+interface SubmittedReceipt {
+  id: string;
+  createdAt: string;
+  storage: string;
+  data: InquiryData;
 }
 
 const INITIAL_DATA: InquiryData = {
@@ -33,6 +41,7 @@ const INITIAL_DATA: InquiryData = {
   projectType: PROJECT_TYPES[0],
   budgetTimeline: BUDGET_TIMELINES[1],
   details: "",
+  companyWebsite: "",
 };
 
 function buildMailtoHref(data: InquiryData): string {
@@ -56,7 +65,9 @@ export function ContactForm() {
   const announceTimerRef = useRef<number | null>(null);
 
   const [formData, setFormData] = useState<InquiryData>(INITIAL_DATA);
-  const [submittedData, setSubmittedData] = useState<InquiryData | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedReceipt, setSubmittedReceipt] = useState<SubmittedReceipt | null>(null);
 
   // Sync aria-invalid & aria-describedby with post-interaction validation (:user-invalid + fallback)
   useEffect(() => {
@@ -224,11 +235,14 @@ export function ContactForm() {
       form.removeEventListener("change", onInput);
       form.removeEventListener("invalid", onInvalid, true);
     };
-  }, [submittedData]);
+  }, [submittedReceipt]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const form = event.currentTarget;
+    setSubmitError(null);
 
     if (!form.checkValidity()) {
       const firstInvalid = form.querySelector<
@@ -238,12 +252,50 @@ export function ContactForm() {
       return;
     }
 
-    setSubmittedData({ ...formData });
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | {
+            ok?: boolean;
+            error?: string;
+            storage?: string;
+            inquiry?: { id?: string; createdAt?: string };
+          }
+        | null;
+
+      if (!response.ok || !payload?.ok) {
+        setSubmitError(
+          payload?.error ||
+            "Unable to save your inquiry right now. Please use the direct email link below."
+        );
+        return;
+      }
+
+      setSubmittedReceipt({
+        id: payload.inquiry?.id || "recorded",
+        createdAt: payload.inquiry?.createdAt || new Date().toISOString(),
+        storage: payload.storage || "database",
+        data: { ...formData },
+      });
+    } catch {
+      setSubmitError(
+        "Network error while contacting the server. Please try again or email us directly."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_DATA);
-    setSubmittedData(null);
+    setSubmitError(null);
+    setSubmittedReceipt(null);
   };
 
   return (
@@ -369,7 +421,7 @@ export function ContactForm() {
           {/* Right Form Card */}
           <div className="lg:col-span-7">
             <div className="rounded-[12px] border border-[#DCE4EE] bg-white p-6 sm:p-8 shadow-xs">
-              {submittedData ? (
+              {submittedReceipt ? (
                 <div role="status" className="space-y-6">
                   <div className="flex items-start gap-3.5">
                     <span className="w-10 h-10 rounded-full bg-[#0C7A75]/12 text-[#0C7A75] inline-flex items-center justify-center shrink-0">
@@ -377,24 +429,21 @@ export function ContactForm() {
                     </span>
                     <div>
                       <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0C7A75]">
-                        Inquiry Ready
+                        Inquiry Saved
                       </p>
                       <h3 className="mt-1 text-xl font-bold text-[#0F172A]">
-                        Thank you, {submittedData.name}
+                        Thank you, {submittedReceipt.data.name}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                         Your project inquiry for{" "}
                         <strong className="font-semibold text-[#0F172A]">
-                          {submittedData.projectType}
+                          {submittedReceipt.data.projectType}
                         </strong>{" "}
-                        has been validated and prepared. Click below to dispatch
-                        it directly via your email client, or reach us at{" "}
-                        <a
-                          href={`mailto:${COMPANY_INFO.email}`}
-                          className="text-[#1249A8] font-semibold hover:underline"
-                        >
-                          {COMPANY_INFO.email}
-                        </a>
+                        has been saved to our database. Our team will review
+                        your scope and respond at{" "}
+                        <span className="font-medium text-[#0F172A]">
+                          {submittedReceipt.data.email}
+                        </span>
                         .
                       </p>
                     </div>
@@ -403,10 +452,10 @@ export function ContactForm() {
                   <dl className="rounded-lg border border-[#DCE4EE] bg-[#F4F7FA] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     <div>
                       <dt className="font-mono text-[11px] uppercase text-[#475569]">
-                        Email
+                        Reference ID
                       </dt>
-                      <dd className="font-semibold text-[#0F172A] mt-0.5 break-all">
-                        {submittedData.email}
+                      <dd className="font-mono text-xs font-semibold text-[#0F172A] mt-0.5 break-all">
+                        {submittedReceipt.id}
                       </dd>
                     </div>
                     <div>
@@ -414,18 +463,18 @@ export function ContactForm() {
                         Budget / Timeline
                       </dt>
                       <dd className="font-semibold text-[#0F172A] mt-0.5">
-                        {submittedData.budgetTimeline}
+                        {submittedReceipt.data.budgetTimeline}
                       </dd>
                     </div>
                   </dl>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
-                      href={buildMailtoHref(submittedData)}
+                      href={buildMailtoHref(submittedReceipt.data)}
                       className="inline-flex items-center gap-2 rounded-full bg-[#26E6D9] hover:bg-[#17CFC3] text-[#051428] px-6 py-3 text-sm font-bold transition-colors"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
-                      Send via Email App
+                      Send Copy via Email App
                     </a>
 
                     <button
@@ -434,7 +483,7 @@ export function ContactForm() {
                       className="inline-flex items-center gap-2 rounded-full border border-[#DCE4EE] hover:border-[#1249A8] bg-white text-[#0F172A] px-5 py-3 text-sm font-semibold transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                      Edit or Send Another
+                      Submit Another Inquiry
                     </button>
                   </div>
                 </div>
@@ -443,8 +492,27 @@ export function ContactForm() {
                   ref={formRef}
                   onSubmit={handleSubmit}
                   aria-labelledby="contact-form-heading"
+                  aria-busy={isSubmitting}
                   className="space-y-6"
                 >
+                  {/* Spam-protection honeypot hidden from users and screen readers */}
+                  <div className="visually-hidden" aria-hidden="true">
+                    <label htmlFor="inquiry-company-website">Company Website</label>
+                    <input
+                      id="inquiry-company-website"
+                      name="companyWebsite"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.companyWebsite}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          companyWebsite: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
                   <div>
                     <h3
                       id="contact-form-heading"
@@ -651,13 +719,32 @@ export function ContactForm() {
                     </div>
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/35 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <p className="font-medium">{submitError}</p>
+                        <a
+                          href={buildMailtoHref(formData)}
+                          className="mt-1 inline-block font-semibold underline underline-offset-4"
+                        >
+                          Send directly to {COMPANY_INFO.email}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Submit & Mailto Fallback */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#26E6D9] hover:bg-[#17CFC3] text-[#051428] px-7 py-3.5 min-h-[48px] text-sm font-bold transition-colors cursor-pointer shadow-xs"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#26E6D9] hover:bg-[#17CFC3] disabled:opacity-65 disabled:cursor-not-allowed text-[#051428] px-7 py-3.5 min-h-[48px] text-sm font-bold transition-colors cursor-pointer shadow-xs"
                     >
-                      Send Project Inquiry
+                      {isSubmitting ? "Saving Inquiry..." : "Send Project Inquiry"}
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </button>
 

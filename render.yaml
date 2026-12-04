@@ -1,9 +1,9 @@
 services:
   - type: web
     name: vac-technologies
-    runtime: static
+    runtime: node
     buildCommand: npm ci && npm run build
-    staticPublishPath: out
+    startCommand: npm run start
     headers:
       - path: /*
         name: X-Frame-Options

@@ -1,10 +1,10 @@
 # VAC Technologies Website
 
-Official company website for **VAC Technologies** — Software Development and Product Innovation Company based in Karnataka, India.
+Official company website and inquiry backend for **VAC Technologies** — Software Development and Product Innovation Company based in Karnataka, India.
 
 **Live Website:** https://vac-technologies-website-qwk4.vercel.app/
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Lucide Icons**, configured for zero-config static deployment on **Vercel** and **Render**.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons**, **Zod**, and **PostgreSQL (`pg`)**.
 
 ## Local Development
 
@@ -13,9 +13,24 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open `http://localhost:3000` in your browser. Without `DATABASE_URL` set locally, inquiries fall back to `.data/inquiries.json` (gitignored); with `DATABASE_URL` set, inquiries write directly to PostgreSQL.
 
-## Production Build & Static Export
+## Backend API & Database
+
+- **Schema:** [db/schema.sql](db/schema.sql) (`project_inquiries` table — also auto-initialized on first request)
+- **`POST /api/inquiries`:** Validates inquiry payloads with Zod (`src/lib/inquiry-schema.ts`), checks honeypot spam protection, persists to PostgreSQL, and optionally emails `vac.technologies.01@gmail.com` when `RESEND_API_KEY` is set.
+- **`GET /api/inquiries`:** Lists stored inquiries (requires `x-admin-key` or `Authorization: Bearer <ADMIN_API_KEY>` in production).
+- **`GET /api/health`:** Verifies API and database connectivity.
+
+### Required Vercel Environment Variables
+
+Add these in **Vercel Project → Settings → Environment Variables** (or attach **Neon Postgres** from the Vercel Marketplace, which automatically sets `DATABASE_URL`):
+
+- `DATABASE_URL`: PostgreSQL connection string
+- `ADMIN_API_KEY`: Secret token to authenticate `GET /api/inquiries`
+- `RESEND_API_KEY` *(optional)*: Resend API key for instant email alerts on new inquiries
+
+## Production Checks
 
 ```bash
 npx tsc --noEmit
@@ -23,16 +38,6 @@ npm run lint
 npm run build
 ```
 
-The static site bundle is generated in `out/` (configured via `output: "export"` in `next.config.ts`).
-
 ## CI/CD & Vercel Deployment
 
-This repository includes a GitHub Actions pipeline at `.github/workflows/ci-cd.yml` and Vercel configuration in `vercel.json`:
-
-1. **Automated CI (runs on every push & PR to `main`):**
-   - TypeScript check (`npx tsc --noEmit`)
-   - ESLint (`npm run lint`)
-   - Static production build (`npm run build`)
-2. **Vercel CD (choose either option):**
-   - **Option A — Vercel Git Integration (Recommended, zero secrets):** Import `VAC-Technologies/vac-technologies-website` in the Vercel dashboard. Every push to `main` deploys to production and PRs receive preview URLs automatically.
-   - **Option B — CI-Gated GitHub Actions Deploy:** Add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` to **Settings → Secrets and variables → Actions** in GitHub so `.github/workflows/ci-cd.yml` deploys preview/production builds only after CI passes.
+GitHub Actions (`.github/workflows/ci-cd.yml`) runs `tsc --noEmit`, `eslint`, and `next build` on every push and pull request to `main`. Vercel automatically builds and deploys full-stack Next.js routes and frontend pages on push to `main`.
