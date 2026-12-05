@@ -1,32 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --surface-white: #ffffff;
-  --surface-slate: #f4f7fa;
-  --surface-navy: #051428;
-  --surface-navy-elevated: #0a2240;
-  --border-hairline: #dce4ee;
-  --border-input: #64748b;
+  color-scheme: light dark;
+
+  /* Raw light & dark color tokens */
+  --surface-canvas-light: #ffffff;
+  --surface-canvas-dark: #051428;
+  --surface-alt-light: #f4f7fa;
+  --surface-alt-dark: #081c36;
+  --surface-card-light: #ffffff;
+  --surface-card-dark: #0a2240;
+  --surface-header-light: rgba(255, 255, 255, 0.95);
+  --surface-header-dark: rgba(5, 20, 40, 0.94);
+  --surface-diagram-light: #eaf0f6;
+  --surface-diagram-dark: #071a33;
+  --surface-input-light: #ffffff;
+  --surface-input-dark: #071a33;
+  --surface-radio-selected-light: rgba(18, 73, 168, 0.06);
+  --surface-radio-selected-dark: rgba(38, 230, 217, 0.12);
+  --surface-error-light: #fef2f2;
+  --surface-error-dark: #3b1219;
+
+  --border-hairline-light: #dce4ee;
+  --border-hairline-dark: #1e3a5f;
+  --border-input-light: #64748b;
+  --border-input-dark: #4b6a94;
+
+  --ink-primary-light: #0f172a;
+  --ink-primary-dark: #f8fafc;
+  --ink-secondary-light: #475569;
+  --ink-secondary-dark: #cbd5e1;
+  --ink-error-light: #b91c1c;
+  --ink-error-dark: #fca5a5;
+
+  --accent-eyebrow-light: #0c7a75;
+  --accent-eyebrow-dark: #26e6d9;
+  --accent-link-light: #1249a8;
+  --accent-link-dark: #5eead4;
+  --accent-bar-light: #1249a8;
+  --accent-bar-dark: #26e6d9;
+  --accent-badge-bg-light: #051428;
+  --accent-badge-bg-dark: #0f2f57;
+  --accent-cta-dark-bg-light: #051428;
+  --accent-cta-dark-bg-dark: #26e6d9;
+  --accent-cta-dark-fg-light: #ffffff;
+  --accent-cta-dark-fg-dark: #051428;
+
+  /* Active resolved tokens (default light fallback) */
+  --surface-canvas: var(--surface-canvas-light);
+  --surface-alt: var(--surface-alt-light);
+  --surface-card: var(--surface-card-light);
+  --surface-header: var(--surface-header-light);
+  --surface-diagram: var(--surface-diagram-light);
+  --surface-input: var(--surface-input-light);
+  --surface-radio-selected: var(--surface-radio-selected-light);
+  --surface-error: var(--surface-error-light);
+
+  --border-hairline: var(--border-hairline-light);
+  --border-input: var(--border-input-light);
+
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-error: var(--ink-error-light);
+
+  --accent-eyebrow: var(--accent-eyebrow-light);
+  --accent-link: var(--accent-link-light);
+  --accent-bar: var(--accent-bar-light);
+  --accent-badge-bg: var(--accent-badge-bg-light);
+  --accent-cta-dark-bg: var(--accent-cta-dark-bg-light);
+  --accent-cta-dark-fg: var(--accent-cta-dark-fg-light);
 
   --accent-aqua: #26e6d9;
   --accent-aqua-hover: #17cfc3;
-  --accent-teal: #0c7a75;
-  --accent-cobalt: #1249a8;
-
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
+  --surface-navy: #051428;
+  --surface-navy-elevated: #0a2240;
   --ink-on-dark-muted: #cbd5e1;
+
+  --scrollbar-track: #eef2f6;
+  --scrollbar-thumb: #94a3b8;
+}
+
+/* Fallback for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-canvas: var(--surface-canvas-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-header: var(--surface-header-dark);
+    --surface-diagram: var(--surface-diagram-dark);
+    --surface-input: var(--surface-input-dark);
+    --surface-radio-selected: var(--surface-radio-selected-dark);
+    --surface-error: var(--surface-error-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --border-input: var(--border-input-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-error: var(--ink-error-dark);
+    --accent-eyebrow: var(--accent-eyebrow-dark);
+    --accent-link: var(--accent-link-dark);
+    --accent-bar: var(--accent-bar-dark);
+    --accent-badge-bg: var(--accent-badge-bg-dark);
+    --accent-cta-dark-bg: var(--accent-cta-dark-bg-dark);
+    --accent-cta-dark-fg: var(--accent-cta-dark-fg-dark);
+    --scrollbar-track: #081c36;
+    --scrollbar-thumb: #4b6a94;
+  }
+}
+
+/* Reflect meta[name="color-scheme"] override in CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Automatic light-dark() token switching when supported */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface-canvas: light-dark(var(--surface-canvas-light), var(--surface-canvas-dark));
+    --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+    --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+    --surface-header: light-dark(var(--surface-header-light), var(--surface-header-dark));
+    --surface-diagram: light-dark(var(--surface-diagram-light), var(--surface-diagram-dark));
+    --surface-input: light-dark(var(--surface-input-light), var(--surface-input-dark));
+    --surface-radio-selected: light-dark(var(--surface-radio-selected-light), var(--surface-radio-selected-dark));
+    --surface-error: light-dark(var(--surface-error-light), var(--surface-error-dark));
+
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --border-input: light-dark(var(--border-input-light), var(--border-input-dark));
+
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-error: light-dark(var(--ink-error-light), var(--ink-error-dark));
+
+    --accent-eyebrow: light-dark(var(--accent-eyebrow-light), var(--accent-eyebrow-dark));
+    --accent-link: light-dark(var(--accent-link-light), var(--accent-link-dark));
+    --accent-bar: light-dark(var(--accent-bar-light), var(--accent-bar-dark));
+    --accent-badge-bg: light-dark(var(--accent-badge-bg-light), var(--accent-badge-bg-dark));
+    --accent-cta-dark-bg: light-dark(var(--accent-cta-dark-bg-light), var(--accent-cta-dark-bg-dark));
+    --accent-cta-dark-fg: light-dark(var(--accent-cta-dark-fg-light), var(--accent-cta-dark-fg-dark));
+
+    --scrollbar-track: light-dark(#eef2f6, #081c36);
+    --scrollbar-thumb: light-dark(#94a3b8, #4b6a94);
+  }
 }
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-kannada), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
-  color-scheme: light;
+  accent-color: var(--accent-link);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,25 +166,66 @@ html {
 }
 
 body {
-  background-color: var(--surface-white);
+  background-color: var(--surface-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  accent-color: var(--accent-cobalt);
+  font-family: var(--font-plus-jakarta), var(--font-noto-kannada), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* CSS-driven dark-mode branch helpers for toggle icons & logo badge */
+.theme-only-dark {
+  display: none;
+}
+.theme-only-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-only-dark {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-only-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-only-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-only-light {
+  display: none;
+}
+
+/* Official logo contrast badge in dark mode */
+.vac-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .vac-logo-badge {
+    background-color: #ffffff;
+    padding: 0.25rem 0.625rem;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .vac-logo-badge {
+  background-color: #ffffff;
+  padding: 0.25rem 0.625rem;
 }
 
 /* Global accessible focus ring */
 :where(a:any-link, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--accent-cobalt);
+  outline: 3px solid var(--accent-link);
   outline-offset: 2px;
 }
 
-/* Dark-surface high-contrast focus ring */
 .dark-surface :where(a:any-link, button):focus-visible {
   outline: 3px solid var(--accent-aqua);
   outline-offset: 2px;
 }
 
-/* Visually hidden utility (accessible to screen readers & skip links) */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -67,14 +238,14 @@ body {
   white-space: nowrap !important;
 }
 
-/* Scrollspy: native scroll-target-group + IntersectionObserver + aria-current styling */
+/* Scrollspy */
 .primary-nav-links {
   scroll-target-group: auto;
 }
 
 .primary-nav-links a[aria-current="true"],
 .primary-nav-links a.target-current {
-  color: var(--accent-cobalt);
+  color: var(--accent-link);
   font-weight: 600;
 }
 
@@ -83,7 +254,7 @@ body {
   transform: scaleX(1);
 }
 
-/* Post-interaction form validation: never highlight errors before user blurs/submits */
+/* Post-interaction form validation */
 .vac-field-control {
   font: inherit;
   font-size: max(1rem, 1em);
@@ -91,12 +262,12 @@ body {
 }
 
 .vac-field-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #b91c1c;
-  background-color: #fef2f2;
+  border-color: var(--ink-error);
+  background-color: var(--surface-error);
 }
 
 .vac-field-control:is(:user-valid, .user-valid-fallback) {
-  border-color: #0c7a75;
+  border-color: var(--accent-eyebrow);
 }
 
 .vac-error-msg {
@@ -107,7 +278,6 @@ body {
   display: flex;
 }
 
-/* Fallback styling for native radio inputs if accent-color is unsupported */
 @supports not (accent-color: #1249a8) {
   .vac-radio-input {
     appearance: none;
@@ -115,13 +285,13 @@ body {
     height: 1.125rem;
     border: 2px solid #64748b;
     border-radius: 9999px;
-    background-color: #ffffff;
+    background-color: var(--surface-input);
     display: inline-grid;
     place-content: center;
   }
 
   .vac-radio-input:checked {
-    border-color: #1249a8;
+    border-color: var(--accent-link);
   }
 
   .vac-radio-input:checked::before {
@@ -129,6 +299,6 @@ body {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 9999px;
-    background-color: #1249a8;
+    background-color: var(--accent-link);
   }
 }

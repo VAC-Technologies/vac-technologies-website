@@ -14,7 +14,7 @@ export function BrandLogo({ variant = "light", decorative = false }: BrandLogoPr
       className={
         isDark
           ? "inline-flex items-center rounded-lg bg-white px-3 py-1.5 shadow-xs select-none"
-          : "inline-flex items-center select-none"
+          : "vac-logo-badge select-none"
       }
     >
       <Image

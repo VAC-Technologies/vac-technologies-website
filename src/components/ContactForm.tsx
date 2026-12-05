@@ -13,6 +13,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandLogo";
+import { useI18n } from "./I18nProvider";
 import {
   BUDGET_TIMELINES,
   COMPANY_INFO,
@@ -60,6 +61,7 @@ function buildMailtoHref(data: InquiryData): string {
 }
 
 export function ContactForm() {
+  const { t } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const announcerRef = useRef<HTMLDivElement>(null);
   const announceTimerRef = useRef<number | null>(null);
@@ -69,7 +71,6 @@ export function ContactForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedReceipt, setSubmittedReceipt] = useState<SubmittedReceipt | null>(null);
 
-  // Sync aria-invalid & aria-describedby with post-interaction validation (:user-invalid + fallback)
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
@@ -302,9 +303,8 @@ export function ContactForm() {
     <section
       id="contact"
       tabIndex={-1}
-      className="bg-[#F4F7FA] border-t border-[#DCE4EE] py-20 sm:py-24"
+      className="bg-[var(--surface-alt)] border-t border-[var(--border-hairline)] py-20 sm:py-24"
     >
-      {/* Centralized polite live region for screen-reader validation announcements */}
       <div
         ref={announcerRef}
         aria-live="polite"
@@ -315,80 +315,78 @@ export function ContactForm() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Contact Information */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[#0C7A75]">
-              Contact &amp; Inquiries
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[var(--accent-eyebrow)]">
+              {t.contact.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-[#0F172A]">
-              Build your next product with VAC Technologies
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.15] text-[var(--ink-primary)]">
+              {t.contact.heading}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
-              Share your product goals, timeline, and technical scope. We
-              respond with clear next steps and an architecture-first scoping
-              call.
+            <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+              {t.contact.subtitle}
             </p>
 
             <ul className="mt-8 space-y-4">
-              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
-                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-badge-bg)] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
-                    Location
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-eyebrow)] font-semibold">
+                    {t.contact.cards.location}
                   </p>
-                  <p className="text-sm font-bold text-[#0F172A] mt-0.5">
-                    {COMPANY_INFO.location}
+                  <p className="text-sm font-bold text-[var(--ink-primary)] mt-0.5">
+                    {t.contact.cards.locationValue}
                   </p>
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
-                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-badge-bg)] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
-                    Direct Email
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-eyebrow)] font-semibold">
+                    {t.contact.cards.email}
                   </p>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 inline-block break-all"
+                    className="text-sm font-bold text-[var(--accent-link)] hover:underline underline-offset-4 mt-0.5 inline-block break-all"
                   >
                     {COMPANY_INFO.email}
                   </a>
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
-                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-badge-bg)] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
-                    Phone / Call
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-eyebrow)] font-semibold">
+                    {t.contact.cards.phone}
                   </p>
                   <a
                     href={COMPANY_INFO.phoneHref}
-                    className="text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 inline-block"
+                    className="text-sm font-bold text-[var(--accent-link)] hover:underline underline-offset-4 mt-0.5 inline-block"
                   >
                     {COMPANY_INFO.phone}
                   </a>
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
-                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-badge-bg)] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
                   <GitHubIcon className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
-                    Open Source &amp; Code
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-eyebrow)] font-semibold">
+                    {t.contact.cards.github}
                   </p>
                   <a
                     href={COMPANY_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[var(--accent-link)] hover:underline underline-offset-4 mt-0.5"
                   >
                     {COMPANY_INFO.githubHandle}
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -396,19 +394,19 @@ export function ContactForm() {
                 </div>
               </li>
 
-              <li className="flex items-start gap-3.5 rounded-[12px] border border-[#DCE4EE] bg-white p-4">
-                <span className="w-9 h-9 rounded-lg bg-[#051428] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
+              <li className="flex items-start gap-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-badge-bg)] text-[#26E6D9] inline-flex items-center justify-center shrink-0">
                   <Globe className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#0C7A75] font-semibold">
-                    Official Website
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-eyebrow)] font-semibold">
+                    {t.contact.cards.website}
                   </p>
                   <a
                     href={COMPANY_INFO.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-bold text-[#1249A8] hover:underline underline-offset-4 mt-0.5 break-all"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[var(--accent-link)] hover:underline underline-offset-4 mt-0.5 break-all"
                   >
                     {COMPANY_INFO.websiteLabel}
                     <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -420,50 +418,53 @@ export function ContactForm() {
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-[12px] border border-[#DCE4EE] bg-white p-6 sm:p-8 shadow-xs">
+            <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-xs">
               {submittedReceipt ? (
                 <div role="status" className="space-y-6">
                   <div className="flex items-start gap-3.5">
-                    <span className="w-10 h-10 rounded-full bg-[#0C7A75]/12 text-[#0C7A75] inline-flex items-center justify-center shrink-0">
+                    <span className="w-10 h-10 rounded-full bg-[#26E6D9]/15 text-[var(--accent-eyebrow)] inline-flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0C7A75]">
-                        Inquiry Saved
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-eyebrow)]">
+                        {t.contact.receipt.eyebrow}
                       </p>
-                      <h3 className="mt-1 text-xl font-bold text-[#0F172A]">
-                        Thank you, {submittedReceipt.data.name}
+                      <h3 className="mt-1 text-xl font-bold text-[var(--ink-primary)]">
+                        {t.contact.receipt.greeting} {submittedReceipt.data.name}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                        Your project inquiry for{" "}
-                        <strong className="font-semibold text-[#0F172A]">
-                          {submittedReceipt.data.projectType}
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {t.contact.receipt.bodyBefore}{" "}
+                        <strong className="font-semibold text-[var(--ink-primary)]">
+                          {t.contact.projectTypeLabels[
+                            submittedReceipt.data.projectType as (typeof PROJECT_TYPES)[number]
+                          ] ?? submittedReceipt.data.projectType}
                         </strong>{" "}
-                        has been saved to our database. Our team will review
-                        your scope and respond at{" "}
-                        <span className="font-medium text-[#0F172A]">
+                        {t.contact.receipt.bodyMiddle}{" "}
+                        <span className="font-medium text-[var(--ink-primary)]">
                           {submittedReceipt.data.email}
                         </span>
-                        .
+                        {t.contact.receipt.bodyAfter}
                       </p>
                     </div>
                   </div>
 
-                  <dl className="rounded-lg border border-[#DCE4EE] bg-[#F4F7FA] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <dl className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-alt)] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     <div>
-                      <dt className="font-mono text-[11px] uppercase text-[#475569]">
-                        Reference ID
+                      <dt className="font-mono text-[11px] uppercase text-[var(--ink-secondary)]">
+                        {t.contact.receipt.refIdLabel}
                       </dt>
-                      <dd className="font-mono text-xs font-semibold text-[#0F172A] mt-0.5 break-all">
+                      <dd className="font-mono text-xs font-semibold text-[var(--ink-primary)] mt-0.5 break-all">
                         {submittedReceipt.id}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] uppercase text-[#475569]">
-                        Budget / Timeline
+                      <dt className="font-mono text-[11px] uppercase text-[var(--ink-secondary)]">
+                        {t.contact.receipt.budgetLabel}
                       </dt>
-                      <dd className="font-semibold text-[#0F172A] mt-0.5">
-                        {submittedReceipt.data.budgetTimeline}
+                      <dd className="font-semibold text-[var(--ink-primary)] mt-0.5">
+                        {t.contact.budgetLabels[
+                          submittedReceipt.data.budgetTimeline as (typeof BUDGET_TIMELINES)[number]
+                        ] ?? submittedReceipt.data.budgetTimeline}
                       </dd>
                     </div>
                   </dl>
@@ -474,16 +475,16 @@ export function ContactForm() {
                       className="inline-flex items-center gap-2 rounded-full bg-[#26E6D9] hover:bg-[#17CFC3] text-[#051428] px-6 py-3 text-sm font-bold transition-colors"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
-                      Send Copy via Email App
+                      {t.contact.receipt.sendCopyBtn}
                     </a>
 
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#DCE4EE] hover:border-[#1249A8] bg-white text-[#0F172A] px-5 py-3 text-sm font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] hover:border-[var(--accent-link)] bg-[var(--surface-card)] text-[var(--ink-primary)] px-5 py-3 text-sm font-semibold transition-colors cursor-pointer"
                     >
                       <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                      Submit Another Inquiry
+                      {t.contact.receipt.resetBtn}
                     </button>
                   </div>
                 </div>
@@ -495,7 +496,6 @@ export function ContactForm() {
                   aria-busy={isSubmitting}
                   className="space-y-6"
                 >
-                  {/* Spam-protection honeypot hidden from users and screen readers */}
                   <div className="visually-hidden" aria-hidden="true">
                     <label htmlFor="inquiry-company-website">Company Website</label>
                     <input
@@ -513,17 +513,19 @@ export function ContactForm() {
                       }
                     />
                   </div>
+
                   <div>
                     <h3
                       id="contact-form-heading"
-                      className="text-xl font-bold tracking-[-0.015em] text-[#0F172A]"
+                      className="text-xl font-bold tracking-[-0.015em] text-[var(--ink-primary)]"
                     >
-                      Project Inquiry
+                      {t.contact.formHeading}
                     </h3>
-                    <p className="mt-1 text-sm text-[#475569]">
-                      Fields marked with <span aria-hidden="true">*</span>
-                      <span className="visually-hidden">an asterisk</span> are
-                      required.
+                    <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                      {t.contact.requiredNoteBefore}
+                      <span aria-hidden="true">*</span>
+                      <span className="visually-hidden">{t.contact.requiredNoteWord}</span>
+                      {t.contact.requiredNoteAfter}
                     </p>
                   </div>
 
@@ -532,15 +534,16 @@ export function ContactForm() {
                     <div className="flex flex-col">
                       <label
                         htmlFor="inquiry-name"
-                        className="text-sm font-semibold text-[#0F172A] mb-1"
+                        className="text-sm font-semibold text-[var(--ink-primary)] mb-1"
                       >
-                        Name <span aria-hidden="true" className="text-[#1249A8]">*</span>
+                        {t.contact.fields.nameLabel}{" "}
+                        <span aria-hidden="true" className="text-[var(--accent-link)]">*</span>
                       </label>
                       <span
                         id="inquiry-name-hint"
-                        className="text-xs text-[#475569] mb-1.5"
+                        className="text-xs text-[var(--ink-secondary)] mb-1.5"
                       >
-                        Full name or primary contact
+                        {t.contact.fields.nameHint}
                       </span>
                       <input
                         id="inquiry-name"
@@ -556,15 +559,15 @@ export function ContactForm() {
                           setFormData((prev) => ({ ...prev, name: e.target.value }))
                         }
                         data-error="inquiry-name-error"
-                        placeholder="Aarav Sharma"
-                        className="vac-field-control w-full rounded-lg border border-[#64748B] bg-white px-3.5 py-2.5 text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors"
+                        placeholder={t.contact.fields.namePlaceholder}
+                        className="vac-field-control w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface-input)] px-3.5 py-2.5 text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/60 transition-colors"
                       />
                       <div
                         id="inquiry-name-error"
-                        className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[#B91C1C] mt-1.5"
+                        className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[var(--ink-error)] mt-1.5"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Error: Enter your name (at least 2 characters).</span>
+                        <span>{t.contact.fields.nameError}</span>
                       </div>
                     </div>
 
@@ -572,15 +575,16 @@ export function ContactForm() {
                     <div className="flex flex-col">
                       <label
                         htmlFor="inquiry-email"
-                        className="text-sm font-semibold text-[#0F172A] mb-1"
+                        className="text-sm font-semibold text-[var(--ink-primary)] mb-1"
                       >
-                        Email <span aria-hidden="true" className="text-[#1249A8]">*</span>
+                        {t.contact.fields.emailLabel}{" "}
+                        <span aria-hidden="true" className="text-[var(--accent-link)]">*</span>
                       </label>
                       <span
                         id="inquiry-email-hint"
-                        className="text-xs text-[#475569] mb-1.5"
+                        className="text-xs text-[var(--ink-secondary)] mb-1.5"
                       >
-                        Format: you@company.com
+                        {t.contact.fields.emailHint}
                       </span>
                       <input
                         id="inquiry-email"
@@ -598,23 +602,23 @@ export function ContactForm() {
                         onChange={(e) =>
                           setFormData((prev) => ({ ...prev, email: e.target.value }))
                         }
-                        placeholder="you@company.com"
-                        className="vac-field-control w-full rounded-lg border border-[#64748B] bg-white px-3.5 py-2.5 text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors"
+                        placeholder={t.contact.fields.emailPlaceholder}
+                        className="vac-field-control w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface-input)] px-3.5 py-2.5 text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/60 transition-colors"
                       />
                       <div
                         id="inquiry-email-error"
-                        className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[#B91C1C] mt-1.5"
+                        className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[var(--ink-error)] mt-1.5"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Error: Enter a valid email like you@company.com.</span>
+                        <span>{t.contact.fields.emailError}</span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Native Radio-Card Selection for Project Type (4 options -> native radio per forms guide) */}
+                  {/* Native Radio-Card Selection for Project Type */}
                   <fieldset className="space-y-2.5">
-                    <legend className="text-sm font-semibold text-[#0F172A]">
-                      Project Type
+                    <legend className="text-sm font-semibold text-[var(--ink-primary)]">
+                      {t.contact.fields.projectTypeLegend}
                     </legend>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {PROJECT_TYPES.map((type, idx) => {
@@ -626,8 +630,8 @@ export function ContactForm() {
                             htmlFor={inputId}
                             className={`flex items-center gap-3 rounded-lg border px-4 py-3 min-h-[48px] cursor-pointer transition-colors ${
                               isSelected
-                                ? "border-[#1249A8] bg-[#1249A8]/5 text-[#0F172A]"
-                                : "border-[#64748B]/70 bg-white text-[#475569] hover:border-[#1249A8]"
+                                ? "border-[var(--accent-link)] bg-[var(--surface-radio-selected)] text-[var(--ink-primary)]"
+                                : "border-[var(--border-input)]/75 bg-[var(--surface-input)] text-[var(--ink-secondary)] hover:border-[var(--accent-link)]"
                             }`}
                           >
                             <input
@@ -642,10 +646,10 @@ export function ContactForm() {
                                   projectType: e.target.value,
                                 }))
                               }
-                              className="vac-radio-input h-4 w-4 accent-[#1249A8] shrink-0"
+                              className="vac-radio-input h-4 w-4 shrink-0"
                             />
-                            <span className="text-sm font-medium text-[#0F172A]">
-                              {type}
+                            <span className="text-sm font-medium text-[var(--ink-primary)]">
+                              {t.contact.projectTypeLabels[type]}
                             </span>
                           </label>
                         );
@@ -657,9 +661,9 @@ export function ContactForm() {
                   <div className="flex flex-col">
                     <label
                       htmlFor="inquiry-timeline"
-                      className="text-sm font-semibold text-[#0F172A] mb-1.5"
+                      className="text-sm font-semibold text-[var(--ink-primary)] mb-1.5"
                     >
-                      Budget / Timeline
+                      {t.contact.fields.budgetLabel}
                     </label>
                     <select
                       id="inquiry-timeline"
@@ -671,11 +675,11 @@ export function ContactForm() {
                           budgetTimeline: e.target.value,
                         }))
                       }
-                      className="vac-field-control w-full rounded-lg border border-[#64748B] bg-white px-3.5 py-2.5 text-[#0F172A] transition-colors"
+                      className="vac-field-control w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface-input)] px-3.5 py-2.5 text-[var(--ink-primary)] transition-colors"
                     >
                       {BUDGET_TIMELINES.map((option) => (
                         <option key={option} value={option}>
-                          {option}
+                          {t.contact.budgetLabels[option]}
                         </option>
                       ))}
                     </select>
@@ -685,15 +689,16 @@ export function ContactForm() {
                   <div className="flex flex-col">
                     <label
                       htmlFor="inquiry-details"
-                      className="text-sm font-semibold text-[#0F172A] mb-1"
+                      className="text-sm font-semibold text-[var(--ink-primary)] mb-1"
                     >
-                      Project Details <span aria-hidden="true" className="text-[#1249A8]">*</span>
+                      {t.contact.fields.detailsLabel}{" "}
+                      <span aria-hidden="true" className="text-[var(--accent-link)]">*</span>
                     </label>
                     <span
                       id="inquiry-details-hint"
-                      className="text-xs text-[#475569] mb-1.5"
+                      className="text-xs text-[var(--ink-secondary)] mb-1.5"
                     >
-                      Briefly describe your product goals, target platforms, or workflow needs (min 10 characters).
+                      {t.contact.fields.detailsHint}
                     </span>
                     <textarea
                       id="inquiry-details"
@@ -707,22 +712,22 @@ export function ContactForm() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, details: e.target.value }))
                       }
-                      placeholder="We are looking to build a cross-platform mobile app and FastAPI backend..."
-                      className="vac-field-control w-full rounded-lg border border-[#64748B] bg-white px-3.5 py-3 text-[#0F172A] placeholder:text-[#64748B]/75 transition-colors resize-y"
+                      placeholder={t.contact.fields.detailsPlaceholder}
+                      className="vac-field-control w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface-input)] px-3.5 py-3 text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/60 transition-colors resize-y"
                     />
                     <div
                       id="inquiry-details-error"
-                      className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[#B91C1C] mt-1.5"
+                      className="vac-error-msg items-center gap-1.5 text-xs font-medium text-[var(--ink-error)] mt-1.5"
                     >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Error: Please share at least 10 characters about your project.</span>
+                      <span>{t.contact.fields.detailsError}</span>
                     </div>
                   </div>
 
                   {submitError && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/35 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+                      className="flex items-start gap-2.5 rounded-lg border border-[var(--ink-error)]/40 bg-[var(--surface-error)] px-4 py-3 text-sm text-[var(--ink-error)]"
                     >
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
@@ -731,7 +736,7 @@ export function ContactForm() {
                           href={buildMailtoHref(formData)}
                           className="mt-1 inline-block font-semibold underline underline-offset-4"
                         >
-                          Send directly to {COMPANY_INFO.email}
+                          {t.contact.sendDirectLink} {COMPANY_INFO.email}
                         </a>
                       </div>
                     </div>
@@ -744,16 +749,16 @@ export function ContactForm() {
                       disabled={isSubmitting}
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#26E6D9] hover:bg-[#17CFC3] disabled:opacity-65 disabled:cursor-not-allowed text-[#051428] px-7 py-3.5 min-h-[48px] text-sm font-bold transition-colors cursor-pointer shadow-xs"
                     >
-                      {isSubmitting ? "Saving Inquiry..." : "Send Project Inquiry"}
+                      {isSubmitting ? t.contact.submittingBtn : t.contact.submitBtn}
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </button>
 
                     <a
                       href={buildMailtoHref(formData)}
-                      className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#1249A8] hover:underline underline-offset-4 py-2"
+                      className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[var(--accent-link)] hover:underline underline-offset-4 py-2"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
-                      Or email directly via mailto
+                      {t.contact.mailtoFallback}
                     </a>
                   </div>
                 </form>

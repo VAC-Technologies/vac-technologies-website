@@ -1,41 +1,44 @@
+"use client";
+
 import React from "react";
-import { TECH_STACK, WORKFLOW_STEPS } from "@/data/site-content";
+import { TECH_STACK } from "@/data/site-content";
+import { useI18n } from "./I18nProvider";
 
 export function TechStack() {
+  const { t } = useI18n();
+
   return (
     <section
       id="tech-stack"
       tabIndex={-1}
-      className="dark-surface bg-[#051428] text-white py-20 sm:py-24"
+      className="dark-surface bg-[#051428] text-white py-20 sm:py-24 border-b border-[#1E3A5F]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Engineering Approach Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[#26E6D9]">
-              Engineering Approach
+              {t.techStack.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-white">
-              How we take software from concept to production
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.15] text-white">
+              {t.techStack.heading}
             </h2>
           </div>
 
           <p className="lg:col-span-5 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
-            Pragmatic tools chosen for maintainability, cross-platform reach,
-            and predictable production performance.
+            {t.techStack.subtitle}
           </p>
         </div>
 
         {/* 3-Step Delivery Timeline */}
         <div className="mt-14 relative">
-          {/* Continuous desktop hairline rule behind nodes */}
           <div
             aria-hidden="true"
             className="hidden md:block absolute top-[18px] left-0 right-0 h-px bg-[#1E3A5F]"
           />
 
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 relative">
-            {WORKFLOW_STEPS.map((item) => (
+            {t.techStack.steps.map((item) => (
               <li key={item.step} className="relative">
                 <span className="font-mono text-xs font-semibold tracking-wider text-[#26E6D9] bg-[#0A2240] border border-[#26E6D9]/45 rounded-full w-9 h-9 inline-flex items-center justify-center relative z-10">
                   {item.step}
@@ -57,10 +60,10 @@ export function TechStack() {
         <div className="mt-16 pt-14 border-t border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase text-[#26E6D9]">
-              Core Technology Stack
+              {t.techStack.stackEyebrow}
             </p>
             <p className="text-xs text-[#CBD5E1]/80 font-mono">
-              Mobile &bull; Backend &amp; AI &bull; Web &bull; Cloud Data
+              {t.techStack.stackTags}
             </p>
           </div>
 
@@ -74,7 +77,7 @@ export function TechStack() {
                   {tech.name}
                 </p>
                 <p className="mt-1 font-mono text-[11px] tracking-wide text-[#CBD5E1]/80">
-                  {tech.category}
+                  {t.techStack.categories[tech.name] ?? tech.category}
                 </p>
               </li>
             ))}

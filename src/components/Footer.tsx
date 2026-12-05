@@ -1,9 +1,22 @@
+"use client";
+
 import React from "react";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, NAV_LINKS } from "@/data/site-content";
 import { BrandLogo, GitHubIcon } from "./BrandLogo";
+import { useI18n } from "./I18nProvider";
 
 export function Footer() {
+  const { t } = useI18n();
+
+  const navLabels: Record<(typeof NAV_LINKS)[number]["href"], string> = {
+    "#services": t.nav.services,
+    "#projects": t.nav.projects,
+    "#tech-stack": t.nav.techStack,
+    "#about": t.nav.about,
+    "#contact": t.nav.contact,
+  };
+
   return (
     <footer className="dark-surface bg-[#051428] text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -13,7 +26,7 @@ export function Footer() {
               <BrandLogo variant="dark" decorative />
             </a>
             <p className="mt-3 text-sm text-[#CBD5E1] max-w-sm">
-              {COMPANY_INFO.tagline} &bull; {COMPANY_INFO.location}
+              {t.footer.tagline}
             </p>
           </div>
 
@@ -24,7 +37,7 @@ export function Footer() {
                 href={link.href}
                 className="text-sm font-medium text-[#CBD5E1] hover:text-[#26E6D9] transition-colors py-1"
               >
-                {link.label}
+                {navLabels[link.href]}
               </a>
             ))}
           </nav>
@@ -43,7 +56,7 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CBD5E1] hover:text-[#26E6D9] transition-colors py-1"
             >
               <Mail className="w-4 h-4 text-[#26E6D9]" aria-hidden="true" />
-              Email
+              {t.footer.emailLabel}
             </a>
 
             <a
@@ -60,8 +73,7 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#CBD5E1]/75">
           <p>
-            &copy; {COMPANY_INFO.copyrightYear} {COMPANY_INFO.name}. All rights
-            reserved.
+            &copy; {COMPANY_INFO.copyrightYear} {COMPANY_INFO.name}. {t.footer.copyright}
           </p>
           <p className="inline-flex flex-wrap items-center gap-3">
             <a
@@ -76,7 +88,7 @@ export function Footer() {
             <span aria-hidden="true">&bull;</span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#26E6D9]" aria-hidden="true" />
-              Engineered in {COMPANY_INFO.location}
+              {t.footer.engineeredIn}
             </span>
           </p>
         </div>
